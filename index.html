@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rédaction — Média Sahel</title>
+  <meta name="description" content="Plateforme d'édition des contenus de l'équipe : du brouillon à la publication.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="barre">
+    <a class="marque" href="#/">
+      <span class="marque-signe" aria-hidden="true"></span>
+      <span><strong>Média Sahel</strong> <em>la rédaction</em></span>
+    </a>
+    <div class="barre-actions">
+      <span class="stockage" id="stockage" title="Où sont enregistrés les contenus">Enregistré dans ce navigateur</span>
+      <button class="btn btn-plein" id="btn-nouveau" type="button">Nouveau contenu</button>
+    </div>
+  </header>
+
+  <!-- Vue 1 : le tableau des contenus -->
+  <main id="vue-tableau" class="vue">
+    <section class="intro">
+      <h1>Ce qui avance cette semaine</h1>
+      <p id="resume-compteurs" class="compteurs"></p>
+    </section>
+
+    <section class="filtres" aria-label="Filtres">
+      <label class="champ champ-recherche">
+        <span>Rechercher</span>
+        <input id="f-recherche" type="search" placeholder="Titre, texte, auteur…">
+      </label>
+      <label class="champ">
+        <span>Canal</span>
+        <select id="f-canal"><option value="">Tous les canaux</option></select>
+      </label>
+      <label class="champ">
+        <span>Auteur</span>
+        <select id="f-auteur"><option value="">Toute l'équipe</option></select>
+      </label>
+      <button class="btn btn-lien" id="btn-reinit-filtres" type="button">Effacer les filtres</button>
+    </section>
+
+    <section class="colonnes" id="colonnes" aria-label="Contenus par statut"></section>
+
+    <footer class="pied">
+      <button class="btn btn-lien" id="btn-exemples" type="button">Remettre les exemples</button>
+      <span>Données fictives — Média Sahel est une rédaction inventée pour la formation.</span>
+    </footer>
+  </main>
+
+  <!-- Vue 2 : l'éditeur d'un contenu -->
+  <main id="vue-editeur" class="vue" hidden>
+    <div class="editeur-haut">
+      <a class="btn btn-lien" href="#/">‹ Retour au tableau</a>
+      <div class="editeur-statut">
+        <span class="pastille" id="e-pastille"></span>
+        <button class="btn" id="e-reculer" type="button">‹ Étape précédente</button>
+        <button class="btn" id="e-avancer" type="button">Étape suivante ›</button>
+      </div>
+    </div>
+
+    <div class="editeur">
+      <section class="editeur-texte">
+        <label class="champ champ-titre">
+          <span>Titre</span>
+          <input id="e-titre" type="text" maxlength="160">
+        </label>
+
+        <div class="meta">
+          <label class="champ"><span>Auteur</span><input id="e-auteur" type="text" list="liste-auteurs"></label>
+          <label class="champ"><span>Canal</span><select id="e-canal"></select></label>
+          <label class="champ"><span>À rendre le</span><input id="e-echeance" type="date"></label>
+        </div>
+        <datalist id="liste-auteurs"></datalist>
+
+        <div class="onglets" role="tablist">
+          <button class="onglet actif" id="o-ecrire" role="tab" type="button" aria-selected="true">Écrire</button>
+          <button class="onglet" id="o-apercu" role="tab" type="button" aria-selected="false">Aperçu</button>
+          <span class="aide-md">Markdown : **gras**, *italique*, # titre, - liste</span>
+        </div>
+        <textarea id="e-corps" rows="16" spellcheck="true"></textarea>
+        <article id="e-apercu" class="apercu" hidden></article>
+
+        <div class="enregistrer">
+          <input id="e-note" type="text" placeholder="Ce qui a changé (facultatif)" maxlength="120">
+          <button class="btn btn-plein" id="e-enregistrer" type="button">Enregistrer une version</button>
+          <span id="e-etat" class="etat" aria-live="polite"></span>
+        </div>
+
+        <button class="btn btn-danger" id="e-supprimer" type="button">Supprimer ce contenu</button>
+      </section>
+
+      <aside class="editeur-cote">
+        <section class="bloc bloc-claude">
+          <h2>Claude</h2>
+          <p class="aide">Travaille sur le texte affiché. Rien n'est remplacé sans votre accord.</p>
+          <div class="boutons-claude">
+            <button class="btn" data-action="plus-court" type="button">Plus court</button>
+            <button class="btn" data-action="plus-clair" type="button">Plus clair</button>
+            <button class="btn" data-action="ton-marque" type="button">Ton de la marque</button>
+            <button class="btn" data-action="corriger" type="button">Corriger</button>
+            <button class="btn" data-action="titres" type="button">Titre ×5</button>
+            <button class="btn" data-action="resume" type="button">Résumé</button>
+          </div>
+          <div id="c-resultat" class="c-resultat" hidden>
+            <p class="c-source" id="c-source"></p>
+            <div id="c-texte" class="c-texte"></div>
+            <div class="c-actions" id="c-actions">
+              <button class="btn btn-plein" id="c-remplacer" type="button">Remplacer le texte</button>
+              <button class="btn" id="c-copier" type="button">Copier</button>
+              <button class="btn btn-lien" id="c-fermer" type="button">Fermer</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="bloc">
+          <h2>Commentaires <span class="nombre" id="n-commentaires"></span></h2>
+          <ol class="fil" id="fil-commentaires"></ol>
+          <form id="form-commentaire" class="form-commentaire">
+            <input id="com-auteur" type="text" placeholder="Votre nom" maxlength="60" required>
+            <textarea id="com-texte" rows="2" placeholder="Votre remarque" maxlength="1000" required></textarea>
+            <button class="btn" type="submit">Ajouter</button>
+          </form>
+        </section>
+
+        <section class="bloc">
+          <h2>Versions <span class="nombre" id="n-versions"></span></h2>
+          <ol class="versions" id="liste-versions"></ol>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="data/exemples.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

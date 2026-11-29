@@ -1,0 +1,7 @@
+{
+  "name": "plateforme-edition",
+  "private": true,
+  "type": "module",
+  "description": "Plateforme d'édition de contenus (kit de départ, formation Construisez avec l'IA). Aucune dépendance à installer.",
+  "engines": { "node": ">=20" }
+}
